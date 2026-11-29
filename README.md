@@ -37,4 +37,34 @@ A legal 100-card list with a short reason per card, exportable to Moxfield / Arc
 
 ## Status
 
-Planning. Next: Rust prototype (CLI) that loads Scryfall data and prints a deck for a commander and bracket.
+Rust rough-draft prototype. It may use estimated demo cards when no Scryfall cache is present.
+
+## Launch the browser app
+
+Download a release and open `index.html`, or double-click `launch.command` on macOS. The launcher starts the local Rust server and opens `http://127.0.0.1:3000/` in the browser.
+
+From source:
+
+```sh
+cargo run --release
+```
+
+Then open `http://127.0.0.1:3000/`.
+
+## CLI usage
+
+Build with arguments:
+
+```sh
+cargo run -- build --commander "Krenko, Mob Boss" --bracket 3 --theme goblins --win-condition "go wide" --budget 150 --include "Goblin Warchief,Etali" --exclude "Black Lotus" --format moxfield
+```
+
+Formats are `text` (default), `moxfield`, or `archidekt`. Bracket 1-4 use a conservative denylist; bracket 5 permits stronger choices.
+
+Refresh Scryfall's default-card bulk data:
+
+```sh
+cargo run -- data refresh
+```
+
+The cache is stored at `data/scryfall-default-cards.json`. Without a cache or a usable bulk-data file, the builder generates a deterministic estimated/demo list and labels the output clearly.

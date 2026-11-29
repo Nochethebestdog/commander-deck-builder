@@ -1,0 +1,32 @@
+name: Release browser app
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Package app
+        run: |
+          mkdir -p dist
+          cp target/release/commander-deck-builder dist/commander-deck-builder
+          cp index.html launch.command README.md dist/
+          chmod +x dist/launch.command dist/commander-deck-builder
+          cd dist
+          tar -czf ../commander-deck-builder-${{ github.ref_name }}.tar.gz .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: commander-deck-builder-${{ github.ref_name }}.tar.gz
