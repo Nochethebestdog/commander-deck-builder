@@ -1,2 +1,40 @@
-# commander-deck-builder
-Rust Commander (EDH) deck builder: pick commander(s) and a bracket, get the strongest deck for that bracket
+# Commander Deck Builder
+
+A Rust tool that builds the strongest possible **Magic: The Gathering Commander (EDH)** deck for a chosen commander and power bracket, designed for **4-player pods**.
+
+## Inputs
+
+| Bracket | Commander(s) | Theme | Win condition |
+|---|---|---|---|
+| 1 Exhibition | Required | Optional | Optional |
+| 2 Core | Required | Optional | Optional |
+| 3 Upgraded | Required | Optional | Optional |
+| 4 Optimized | Required | Optional | Optional |
+| 5 cEDH | Required | Optional | Not asked (just build the best deck) |
+
+- Supports a single commander or a legal pair (Partner, Background, Friends Forever, etc.).
+- If theme or win condition is blank, the builder derives them from the commander's text and says what it chose.
+- Optional: budget, forced includes/excludes.
+
+## Example
+
+Commander: Jon Irenicus, Shattered One (Dimir) · Bracket 4 · Theme: give opponents the worst cards possible.
+
+## How it works
+
+1. **Card data:** Scryfall bulk data (cached locally); EDHREC and Commander Spellbook for popularity, synergy and combos.
+2. **Legality filter:** Commander-legal cards within the commander's color identity.
+3. **Bracket rules:** Game Changer limits, mass land destruction, extra turns, early two-card combos and tutors enforced per the official Commander Brackets (verify exact limits against the current guide).
+4. **Strategy profile:** commander text + theme + win condition produce a plan with its own role quotas (ramp, draw, removal, wipes, protection) and a land count tuned to curve, ramp and colors.
+5. **Context-aware scoring:** cards are scored by what they do *in this deck*, not general power. A good card that does nothing for the plan is cut; cards that conflict with the plan are penalized. Every card must have a stated role.
+6. **4-player adjustments:** favor wipes, repeatable and "each opponent" effects, politics and multi-opponent win conditions over single-target answers.
+7. **Gap check:** verify the deck has a way to win, protection and a good curve; replacements must fill a gap.
+8. **cEDH (bracket 5):** prioritize fast mana, free interaction, tutors and proven combos; lean 28-32 lands.
+
+## Output
+
+A legal 100-card list with a short reason per card, exportable to Moxfield / Archidekt.
+
+## Status
+
+Planning. Next: Rust prototype (CLI) that loads Scryfall data and prints a deck for a commander and bracket.
